@@ -5,6 +5,7 @@
 #include "TempHistoryWidget.h"
 #include "SimSettingsWidget.h"
 #include "ShipViewWidget.h"
+#include "CarViewWidget.h"
 
 #include <QTabWidget>
 #include <QVBoxLayout>
@@ -52,6 +53,7 @@ void MainWindow::setupUI() {
     setCentralWidget(m_tabWidget);
 
     // ---- 构建各 Tab ----
+    m_tabWidget->addTab(createTabCarView(),   "  车辆表面温度  ");
     m_tabWidget->addTab(createTabShipView(),  "  船体传感器  ");
     m_tabWidget->addTab(createTab3DView(),    "  3D 热力球  ");
     m_tabWidget->addTab(createTab2DHeatMap(), "  2D 热图展开  ");
@@ -281,6 +283,57 @@ QWidget* MainWindow::createTabShipView() {
 }
 
 // =========================================================
+// Tab 5 — 车辆表面温度（OBJ 模型 + IDW 热图）
+// =========================================================
+
+QWidget* MainWindow::createTabCarView() {
+    QWidget* page = new QWidget(this);
+    QHBoxLayout* layout = new QHBoxLayout(page);
+    layout->setContentsMargins(8, 8, 8, 8);
+    layout->setSpacing(8);
+
+    // 主体：3D 车辆视图
+    m_carView = new CarViewWidget(this);
+    layout->addWidget(m_carView, 1);
+
+    // 右侧：说明面板
+    QWidget* panel = new QWidget(this);
+    panel->setFixedWidth(180);
+    panel->setStyleSheet("background-color: #0d1117;");
+    QVBoxLayout* panelLayout = new QVBoxLayout(panel);
+    panelLayout->setContentsMargins(8, 8, 8, 8);
+    panelLayout->setSpacing(10);
+
+    auto addInfo = [&](const QString& text, const QString& color = "#8b949e") {
+        QLabel* lbl = new QLabel(text, panel);
+        lbl->setWordWrap(true);
+        lbl->setStyleSheet(QString("color: %1; font-size: 8pt;").arg(color));
+        panelLayout->addWidget(lbl);
+    };
+
+    addInfo("车辆表面温度", "#c9d1d9");
+    addInfo("━━━━━━━━━━━━━━━");
+    addInfo("热源布局（IDW 插值）：");
+    addInfo("● 前电机\n  （车头，最高温）", "#FF6060");
+    addInfo("● 后电机", "#FF8040");
+    addInfo("● 四轮制动器", "#FFA040");
+    addInfo("● 电池组（底盘）", "#FFD060");
+    addInfo("● 座舱电子设备", "#C0E060");
+    addInfo("━━━━━━━━━━━━━━━");
+    addInfo("颜色映射：");
+    addInfo("■ 蓝色 → 低温", "#5096FF");
+    addInfo("■ 绿色 → 中温", "#50FF96");
+    addInfo("■ 红色 → 高温", "#FF6060");
+    addInfo("━━━━━━━━━━━━━━━");
+    addInfo("操作：\n左键拖拽旋转\n滚轮缩放");
+
+    panelLayout->addStretch();
+    layout->addWidget(panel);
+
+    return page;
+}
+
+// =========================================================
 // 信号连接
 // =========================================================
 
@@ -325,13 +378,26 @@ void MainWindow::setupConnections() {
 
     // Tab 切换时，确保 2D 热图颜色范围与 Tab0 一致
     connect(m_tabWidget, &QTabWidget::currentChanged, this, [this](int idx) {
-        if (idx == 2) { // Tab2: 2D 热图
+        if (idx == 3) { // Tab3: 2D 热图
             m_heatMap2D->setTempRange(
                 static_cast<float>(m_minSlider->value()),
                 static_cast<float>(m_maxSlider->value()));
             m_colorBar2D->setTempRange(
                 static_cast<float>(m_minSlider->value()),
                 static_cast<float>(m_maxSlider->value()));
+        }
+    });
+
+    // Tab5 车辆温度统计 → 状态栏
+    connect(m_carView, &CarViewWidget::statsChanged,
+            this, [this](float minT, float maxT, float avgT) {
+        if (m_tabWidget->currentIndex() == 0) {
+            statusBar()->showMessage(
+                QString("车辆表面  最低: %1°C  最高: %2°C  均值: %3°C")
+                    .arg(minT, 5, 'f', 1)
+                    .arg(maxT, 5, 'f', 1)
+                    .arg(avgT, 5, 'f', 1),
+                0);
         }
     });
 

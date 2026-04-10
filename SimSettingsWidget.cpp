@@ -144,7 +144,7 @@ SimSettingsWidget::SimSettingsWidget(QWidget* parent)
     connect(m_amp1Slider,   &QSlider::valueChanged, this, &SimSettingsWidget::onAmp1SliderChanged);
     connect(m_amp2Slider,   &QSlider::valueChanged, this, &SimSettingsWidget::onAmp2SliderChanged);
     connect(m_amp3Slider,   &QSlider::valueChanged, this, &SimSettingsWidget::onAmp3SliderChanged);
-    connect(m_wireframeBox, &QCheckBox::checkStateChanged, this, &SimSettingsWidget::onWireframeChanged);
+    connect(m_wireframeBox, &QCheckBox::stateChanged, this, [this](int s){ onWireframeChanged(Qt::CheckState(s)); });
     connect(m_resCombo,     QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &SimSettingsWidget::onResolutionChanged);
     connect(m_resetBtn,     &QPushButton::clicked, this, &SimSettingsWidget::onResetRotationClicked);

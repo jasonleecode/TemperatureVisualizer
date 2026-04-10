@@ -18,6 +18,7 @@ class HeatMap2DWidget;
 class TempHistoryWidget;
 class SimSettingsWidget;
 class ShipViewWidget;
+class CarViewWidget;
 class QSlider;
 class QLabel;
 class QPushButton;
@@ -56,6 +57,9 @@ private:
     /** 构建 Tab4 内容（船体传感器视图） */
     QWidget* createTabShipView();
 
+    /** 构建 Tab5 内容（车辆表面温度） */
+    QWidget* createTabCarView();
+
     // ---- 主要控件（跨 Tab 共享）----
     QTabWidget*       m_tabWidget      {nullptr};
     GLWidget*         m_glWidget       {nullptr};  ///< 所有数据的唯一来源
@@ -81,4 +85,7 @@ private:
 
     // ---- Tab 4 专属 ----
     ShipViewWidget*    m_shipView      {nullptr};
+
+    // ---- Tab 5 专属 ----
+    CarViewWidget*     m_carView       {nullptr};
 };

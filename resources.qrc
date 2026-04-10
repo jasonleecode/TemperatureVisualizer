@@ -7,5 +7,6 @@
         <file>shaders/ship_fragment.glsl</file>
         <file>shaders/marker_vertex.glsl</file>
         <file>shaders/marker_fragment.glsl</file>
+        <file>3dmodel/n2_tesla_cybertruck_2024.obj</file>
     </qresource>
 </RCC>

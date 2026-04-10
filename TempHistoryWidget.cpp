@@ -41,9 +41,9 @@ TempHistoryWidget::TempHistoryWidget(QWidget* parent)
     m_cbAvg->setStyleSheet(cbStyle.arg("#50FF96"));
     m_cbMin->setStyleSheet(cbStyle.arg("#5096FF"));
 
-    connect(m_cbMax, &QCheckBox::checkStateChanged, this, &TempHistoryWidget::onShowMaxChanged);
-    connect(m_cbAvg, &QCheckBox::checkStateChanged, this, &TempHistoryWidget::onShowAvgChanged);
-    connect(m_cbMin, &QCheckBox::checkStateChanged, this, &TempHistoryWidget::onShowMinChanged);
+    connect(m_cbMax, &QCheckBox::stateChanged, this, [this](int s){ onShowMaxChanged(Qt::CheckState(s)); });
+    connect(m_cbAvg, &QCheckBox::stateChanged, this, [this](int s){ onShowAvgChanged(Qt::CheckState(s)); });
+    connect(m_cbMin, &QCheckBox::stateChanged, this, [this](int s){ onShowMinChanged(Qt::CheckState(s)); });
 
     // 将复选框布局到右上角
     QWidget* cbContainer = new QWidget(this);

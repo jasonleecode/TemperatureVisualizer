@@ -30,6 +30,7 @@ set(SOURCES
     TempHistoryWidget.cpp
     SimSettingsWidget.cpp
     ShipViewWidget.cpp
+    CarViewWidget.cpp
     Shader.cpp
 )
 
@@ -41,6 +42,7 @@ set(HEADERS
     TempHistoryWidget.h
     SimSettingsWidget.h
     ShipViewWidget.h
+    CarViewWidget.h
     Shader.h
 )
 
