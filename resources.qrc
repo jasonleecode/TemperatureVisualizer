@@ -1,0 +1,11 @@
+<!DOCTYPE RCC>
+<RCC version="1.0">
+    <qresource prefix="/">
+        <file>shaders/vertex.glsl</file>
+        <file>shaders/fragment.glsl</file>
+        <file>shaders/ship_vertex.glsl</file>
+        <file>shaders/ship_fragment.glsl</file>
+        <file>shaders/marker_vertex.glsl</file>
+        <file>shaders/marker_fragment.glsl</file>
+    </qresource>
+</RCC>
